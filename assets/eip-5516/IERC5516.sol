@@ -5,7 +5,7 @@ pragma solidity ^0.8.4;
 /**
     @title Soulbound, Multi-Token standard.
     @notice Interface of the EIP-5516
-    Note: The ERC-165 identifier for this interface is 0x16728e5b.
+    Note: The ERC-165 identifier for this interface is 0x45b253ba.
  */
 
 interface IERC5516 {
@@ -56,15 +56,6 @@ interface IERC5516 {
     ) external returns (uint256 tokenId);
 
     /**
-     * @dev Checks if a given address owns a specific soulbound token.
-     *
-     * @param who The address to check ownership for.
-     * @param tokenId The unique identifier of the token.
-     * @return True if `who` owns the token under `tokenId`, false otherwise.
-     */
-    function has(address who, uint256 tokenId) external view returns (bool);
-
-    /**
      * @dev Allows the token holder to voluntarily renounce their soulbound token.
      *
      * Once renounced, the holder no longer owns the token and cannot reclaim it.
@@ -79,4 +70,27 @@ interface IERC5516 {
      * @param tokenId The unique identifier of the token to renounce.
      */
     function renounce(uint256 tokenId) external;
+
+    /**
+     * @dev Checks if a given address owns a specific soulbound token.
+     *
+     * @param who The address to check ownership for.
+     * @param tokenId The unique identifier of the token.
+     * @return True if `who` owns the token under `tokenId`, false otherwise.
+     */
+    function has(address who, uint256 tokenId) external view returns (bool);
+
+    /**
+     * @dev Returns the URI for a given token ID.
+     *
+     * The URI typically points to a JSON file containing token metadata.
+     * This may be an IPFS hash, Arweave transaction ID, or HTTP URL.
+     *
+     * Requirements:
+     * - `tokenId` MUST exist.
+     *
+     * @param tokenId The unique identifier of the token.
+     * @return The complete URI string for the token metadata.
+     */
+    function uri(uint256 tokenId) external view returns (string memory);
 }
