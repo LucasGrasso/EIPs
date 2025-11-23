@@ -2,10 +2,8 @@
 
 /**
  * @notice Reference implementation of the eip-5516 interface.
- * Note: this implementation only allows for each user to own only 1 token type for each `id`.
  * @author Matias Arazi <matiasarazi@gmail.com> , Lucas Martín Grasso Ramos <lucasgrassoramos@gmail.com>
  * See https://github.com/ethereum/EIPs/pull/5516
- *
  */
 
 pragma solidity ^0.8.4;
